@@ -1,0 +1,434 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+main {
+    padding: 45px 6%;
+}
+
+main > p {
+    color: #64748b;
+    margin-top: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.card h2 {
+    color: #2563eb;
+    margin-top: 18px;
+    font-size: 30px;
+}
+
+#applications {
+    background: white;
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+#applications h2 {
+    margin-bottom: 20px;
+}
+
+#applications p {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+@media (max-width: 700px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+
+
+.form-section {
+    background: white;
+    margin-top: 35px;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.form-section h2,
+.applications h2 {
+    margin-bottom: 22px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+form input,
+form select {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+form button {
+    margin-top: 15px;
+}
+
+.applications {
+    background: white;
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eff6ff;
+    color: #172554;
+}
+.delete-btn {
+    background-color: #dc2626;
+    padding: 9px 16px;
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background-color: #991b1b;
+}
+
+.edit-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.edit-btn:hover {
+    background: #172554;
+}
+.logout-btn {
+    background-color: #e74c3c;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    float: right;
+    font-weight: bold;
+}
+
+.logout-btn:hover {
+    background-color: #c0392b;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    font-size: 16px;
+    color: #555;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+@media (max-width: 700px) {
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.success-card {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.success-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #16a34a;
+    border-radius: 10px;
+}
+.chart-card {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.chart-card canvas {
+    max-height: 300px;
+}
+.export-btn {
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.export-btn:hover {
+    background: #15803d;
+}
+
+/* PlaceTrack Dashboard Improvements */
+
+body {
+    background: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header nav {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+main h1 {
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat-card,
+.success-card,
+.chart-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.stat-card h3,
+.success-card h3,
+.chart-card h3 {
+    color: #475569;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.search-form input,
+.search-form select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.search-form button,
+.form-section button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.form-section,
+.applications {
+    background: white;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.form-section input,
+.form-section select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.applications table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.applications th,
+.applications td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.applications th {
+    background: #eff6ff;
+}
+
+.success-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #16a34a;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #16a34a;
+}
+
+.chart-card canvas {
+    max-height: 300px;
+}
+
+@media (max-width: 700px) {
+    header {
+        gap: 15px;
+    }
+
+    .applications {
+        overflow-x: auto;
+    }
+
+    .applications table {
+        min-width: 650px;
+    }
+}
+

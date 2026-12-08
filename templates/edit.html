@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Application</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>PlaceTrack</h2>
+</header>
+
+<main>
+
+    <section class="form-section">
+
+        <h2>Edit Application</h2>
+
+        <form method="POST">
+
+            <label>Company Name</label>
+
+            <input type="text"
+                   name="company"
+                   value="{{ application.company }}"
+                   required>
+
+            <label>Job Role</label>
+
+            <input type="text"
+                   name="role"
+                   value="{{ application.role }}"
+                   required>
+
+            <label>Application Status</label>
+
+            <select name="status" required>
+
+                {% for status in
+                ['Applied', 'Shortlisted', 'Interview', 'Selected', 'Rejected'] %}
+
+                <option value="{{ status }}"
+                    {% if application.status == status %}
+                    selected
+                    {% endif %}>
+                    {{ status }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <label>Application Date</label>
+
+            <input type="date"
+                   name="applied_date"
+                   value="{{ application.applied_date }}"
+                   required>
+
+            <button type="submit">Update Application</button>
+
+        </form>
+
+        <br>
+
+        <a href="/">Back to Dashboard</a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

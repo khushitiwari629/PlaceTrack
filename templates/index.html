@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlaceTrack Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h2>PlaceTrack</h2>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="#add">Add Application</a>
+        <a href="#applications">Applications</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Placement Dashboard</h1>
+
+    <p class="welcome-text">
+        Welcome, {{ current_user.username }}!
+    </p>
+
+    <p>Manage your placement journey in one place.</p>
+
+    <!-- Search and Filter -->
+    <form action="/" method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search company name..."
+            value="{{ search }}"
+        >
+
+        <select name="status">
+            <option value="">All Status</option>
+            <option value="Applied" {% if status_filter == "Applied" %}selected{% endif %}>Applied</option>
+            <option value="Shortlisted" {% if status_filter == "Shortlisted" %}selected{% endif %}>Shortlisted</option>
+            <option value="Interview" {% if status_filter == "Interview" %}selected{% endif %}>Interview</option>
+            <option value="Selected" {% if status_filter == "Selected" %}selected{% endif %}>Selected</option>
+            <option value="Rejected" {% if status_filter == "Rejected" %}selected{% endif %}>Rejected</option>
+        </select>
+
+        <button type="submit">Search / Filter</button>
+
+        <a href="/">Clear</a>
+
+    </form>
+
+    <!-- Statistics Section -->
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Applications</h3>
+            <p>{{ stats["total"] }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Selected</h3>
+            <p>{{ stats["selected"] or 0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Interview</h3>
+            <p>{{ stats["interview"] or 0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected</h3>
+            <p>{{ stats["rejected"] or 0 }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Shortlisted</h3>
+            <p>{{ stats["shortlisted"] or 0 }}</p>
+        </div>
+
+    </div>
+
+    <!-- Success Rate Section -->
+    <div class="success-card">
+
+        <h3>Placement Success Rate</h3>
+
+        <p>{{ success_rate }}%</p>
+
+        <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width: {{ success_rate }}%;">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Placement Analytics Chart -->
+    <div class="chart-card">
+
+        <h3>Placement Analytics</h3>
+
+        <canvas id="placementChart"></canvas>
+
+    </div>
+
+    <!-- Add Application Section -->
+    <section id="add" class="form-section">
+
+        <h2>Add New Application</h2>
+
+        <form action="/add" method="POST">
+
+            <label>Company Name</label>
+            <input type="text" name="company"
+                   placeholder="Enter company name" required>
+
+            <label>Job Role</label>
+            <input type="text" name="role"
+                   placeholder="Enter job role" required>
+
+            <label>Application Status</label>
+
+            <select name="status" required>
+                <option value="Applied">Applied</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Interview">Interview</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+            <select name="sort">
+    <option value="newest" {% if sort_order == "newest" %}selected{% endif %}>
+        Newest First
+    </option>
+
+    <option value="oldest" {% if sort_order == "oldest" %}selected{% endif %}>
+        Oldest First
+    </option>
+</select>
+<input
+    type="date"
+    name="start_date"
+    value="{{ start_date }}"
+    title="Start Date"
+>
+
+<input
+    type="date"
+    name="end_date"
+    value="{{ end_date }}"
+    title="End Date"
+>
+
+            <label>Application Date</label>
+            <input type="date" name="applied_date" required>
+
+            <button type="submit">Save Application</button>
+
+        </form>
+
+    </section>
+
+    <!-- Applications Table -->
+    <section id="applications" class="applications">
+
+        <h2>My Applications</h2>
+
+        {% if applications %}
+
+        <table>
+
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for app in applications %}
+
+            <tr>
+                <td>{{ app.company }}</td>
+                <td>{{ app.role }}</td>
+                <td>{{ app.status }}</td>
+                <td>{{ app.applied_date }}</td>
+
+                <td>
+
+                    <a href="{{ url_for('edit_application', id=app.id) }}"
+                       class="edit-btn">
+                        Edit
+                    </a>
+                    <a href="{{ url_for('export_applications') }}" class="export-btn">
+    Download Applications CSV
+</a>
+
+                    <form action="{{ url_for('delete_application', id=app.id) }}"
+                          method="POST"
+                          onsubmit="return confirm('Delete this application?');">
+
+                        <button type="submit" class="delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No applications added yet.</p>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('placementChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: ['Applied', 'Shortlisted', 'Interview', 'Selected', 'Rejected'],
+
+        datasets: [{
+            label: 'Applications',
+
+            data: [
+                {{ stats["total"] - (stats["shortlisted"] or 0) - (stats["interview"] or 0) - (stats["selected"] or 0) - (stats["rejected"] or 0) }},
+                {{ stats["shortlisted"] or 0 }},
+                {{ stats["interview"] or 0 }},
+                {{ stats["selected"] or 0 }},
+                {{ stats["rejected"] or 0 }}
+            ],
+
+            backgroundColor: [
+                '#64748b',
+                '#8b5cf6',
+                '#f59e0b',
+                '#16a34a',
+                '#ef4444'
+            ]
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
+
+
+
